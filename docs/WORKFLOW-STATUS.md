@@ -5,7 +5,7 @@ failures: each discovered workflow was a zero-byte file, and each failed run had
 zero jobs. The empty files implement no Python tests, builds, Pages deployment,
 security analysis, or release. The source files and Git history remain preserved.
 
-This repair moves only the empty workflow placeholders out of GitHub's active
+The initial archival commit moved the four empty files out of GitHub's active
 `.github/workflows` directory, preserving their exact bytes under the names below.
 Their Git blob identity is `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`.
 Existing failed runs remain historical evidence; this does not turn them green.
@@ -24,11 +24,15 @@ script again to verify that it preserves existing user content.
 This check covers scaffold generation only. Wheel builds, Windows executable
 packaging and signing, and Pages deployment still require separate validation.
 
-Validation on October 1, 2026: original workflow bytes and tracked Python source
-hashes were checked before and after the move; all Python source remained
-unchanged. `git diff --check` passed. The official API reported no main branch
-protection and no rulesets at inspection time. No executable test or deployment
-job existed in the archived files; none is claimed to have been run here.
+## Validation history
+
+- On October 1, 2026, `3f29f49` moved the four zero-byte files without changing
+  any of the 444 tracked Python files. The archived files defined no jobs.
+- On December 14, 2026, `115ab25` changed the three scaffold scripts and added
+  `tests/test_scaffold_workflows.py`. All three entry points passed the fresh
+  and repeat generation checks on Windows with Python 3.12.10 and redirected
+  cp1252 output. The configuration file survived the repeat run in each case.
+  `git diff --check` passed.
 
 Future build or deployment work must first supply real packaging/docs assets,
 reproducible dependencies and meaningful tests. Any added workflows should use
