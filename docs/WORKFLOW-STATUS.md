@@ -17,15 +17,12 @@ Existing failed runs remain historical evidence; this does not turn them green.
 | `.github/workflows/python (2).yml` | `docs/legacy-workflow-placeholders/python (2).yml.disabled` |
 | `.github/workflows/python.yml` | `docs/legacy-workflow-placeholders/python.yml.disabled` |
 
-The maintained [Avatar Suite](https://github.com/RobertMLayne/avatar-suite)
-contains the integrated implementation, documented feature coverage, and actual
-Windows/Linux validation. See its
-[source and feature coverage](https://github.com/RobertMLayne/avatar-suite/blob/main/docs/FEATURE-COVERAGE.md).
-That coverage records incomplete imports and empty packaging/docs scaffolds in
-these originals, and keeps EXE/signing/site deployment as unresolved work.
-The old README's build/deploy claims must therefore not be treated as delivered
-behavior. This narrow workflow repair does not retire this source repository,
-alter its license or visibility, or establish a working legacy release pipeline.
+Run `python -B tests/test_scaffold_workflows.py` from the repository root.
+The test runs all three scaffold scripts in temporary directories, checks
+that the empty templates stay under the archive directory, and runs each
+script again to verify that it preserves existing user content.
+This check covers scaffold generation only. Wheel builds, Windows executable
+packaging and signing, and Pages deployment still require separate validation.
 
 Validation on October 1, 2026: original workflow bytes and tracked Python source
 hashes were checked before and after the move; all Python source remained

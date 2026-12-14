@@ -2,12 +2,11 @@
 
 Remaster tiny, blurry profile pictures into studio-quality avatars.
 
-This preserved source repository has incomplete packaging and documentation
-scaffolds. Its historical GitHub Actions files were empty; automated wheels,
-Windows EXE builds and documentation deployment are unverified. Read the
-[workflow status](docs/WORKFLOW-STATUS.md) and the maintained
-[Avatar Suite feature coverage](https://github.com/RobertMLayne/avatar-suite/blob/main/docs/FEATURE-COVERAGE.md)
-before relying on the build or platform claims below.
+This repository preserves an incomplete packaging and documentation scaffold.
+The original GitHub Actions files were empty. Automated wheel builds, Windows
+executables, documentation deployment and the platform support listed below
+remain unverified. See the [workflow status](docs/WORKFLOW-STATUS.md) for the
+archived files and the scope of the scaffold test.
 
 | Windows 11 | macOS | Linux |
 | ---------- | ----- | ----- |
